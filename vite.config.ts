@@ -1,7 +1,9 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { fileURLToPath } from 'node:url';
 
 // 构建时通过 `vite build --base ./` 输出相对路径，dist 可托管在任意静态站点子目录。
+// 多页入口：index.html 为排练时钟谱台，offline.html 为离线练习下载工作台。
 export default defineConfig({
   plugins: [react()],
   server: {
@@ -13,5 +15,13 @@ export default defineConfig({
     host: '127.0.0.1',
     port: 4173,
     strictPort: true,
+  },
+  build: {
+    rollupOptions: {
+      input: {
+        main: fileURLToPath(new URL('./index.html', import.meta.url)),
+        offline: fileURLToPath(new URL('./offline.html', import.meta.url)),
+      },
+    },
   },
 });

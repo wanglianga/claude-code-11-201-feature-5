@@ -1,0 +1,572 @@
+{
+  "generatedAt": "2026-12-12T08:00:06.834Z",
+  "viewport": {
+    "width": 800,
+    "height": 680
+  },
+  "cpuThrottle": 4,
+  "limits": {
+    "longFileBytes": 552960,
+    "shortFileBytes": 278528,
+    "decodedPeakBytes": 245760,
+    "coldOpenMs": 350,
+    "firstSoundMs": 200,
+    "displayFlipMs": 60,
+    "sampleJoinTolerance": 1,
+    "sampleValueTolerance": 1
+  },
+  "metrics": [
+    {
+      "fileName": "A-5-12.html",
+      "coldOpenMs": 218,
+      "commandLatencyMs": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "backJumpLatencyMs": 20,
+      "displayFlipLateMs": [
+        4.0000000000000036,
+        6.000000000000005,
+        0
+      ],
+      "crossPassChain": {
+        "sequence": [
+          {
+            "bar": 7,
+            "pass": 1
+          },
+          {
+            "bar": 8,
+            "pass": 1
+          },
+          {
+            "bar": 5,
+            "pass": 2
+          }
+        ],
+        "gapsInSamples": [
+          0,
+          0
+        ],
+        "eachPositionFrames": {
+          "lead": 4000,
+          "body": 24000,
+          "total": 28000
+        },
+        "sampleDiffs": [
+          "pos1=7p1: diffs=0 maxΔ=0",
+          "pos2=8p1: diffs=0 maxΔ=0",
+          "pos3=5p2: diffs=0 maxΔ=0"
+        ]
+      },
+      "segmentSampleBounds": {
+        "leadIn": {
+          "start": 0,
+          "endExclusive": 4000
+        },
+        "body": {
+          "start": 4000,
+          "endExclusive": 28000
+        }
+      },
+      "decodedPeakBytes": 226528,
+      "fileBytes": 21056
+    },
+    {
+      "fileName": "A-70-4.html",
+      "coldOpenMs": 248,
+      "commandLatencyMs": [
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20,
+        20
+      ],
+      "backJumpLatencyMs": 20,
+      "displayFlipLateMs": [],
+      "crossPassChain": null,
+      "segmentSampleBounds": null,
+      "decodedPeakBytes": 226528,
+      "fileBytes": 20915
+    }
+  ],
+  "totals": {
+    "checks": 76,
+    "passed": 76,
+    "failed": 0
+  },
+  "fileSizes": {
+    "A-5-12.html": 21056,
+    "A-70-4.html": 20915
+  },
+  "checks": [
+    {
+      "scenario": "workbench",
+      "name": "选段预览 5/12 数量",
+      "pass": true,
+      "detail": "got 12"
+    },
+    {
+      "scenario": "workbench",
+      "name": "第5小节首选为第一遍",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "scenario": "workbench",
+      "name": "12 处内含第5-8第二遍",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "scenario": "workbench",
+      "name": "浏览器下载与 Node 构建逐字节一致 A-5-12.html",
+      "pass": true,
+      "detail": "browser=21056 node=21056"
+    },
+    {
+      "scenario": "workbench",
+      "name": "选段预览 70/4 数量",
+      "pass": true,
+      "detail": "got 4"
+    },
+    {
+      "scenario": "workbench",
+      "name": "浏览器下载与 Node 构建逐字节一致 A-70-4.html",
+      "pass": true,
+      "detail": "browser=20915 node=20915"
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "文件大小 ≤ 540 KiB",
+      "pass": true,
+      "detail": "21056 字节 (20.6 KiB)"
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "HTML 无外部资源引用",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "空目录单文件可打开",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "冷开首谱 ≤350ms",
+      "pass": true,
+      "detail": "wall=218ms inPage=50.9ms"
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "页面无 JS 错误",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "打开即第一处谱面",
+      "pass": true,
+      "detail": "{\"bar\":\"5\",\"pass\":\"1\",\"counter\":\"1 / 12\",\"notes\":\"真实音符（音高 0–11）：11，2，5，8\",\"prevDisabled\":true}"
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "未播放时无解码样本（预备拍模板按需解码）",
+      "pass": true,
+      "detail": "0 字节"
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "刚打开切换：无任何声源产生",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "刚打开切换：出画回到第一处",
+      "pass": true,
+      "detail": "{\"bar\":\"5\",\"pass\":\"1\",\"counter\":\"1 / 12\"}"
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "找到第7小节第一遍位置",
+      "pass": true,
+      "detail": "idx=2"
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "连练前停在第7小节第一遍",
+      "pass": true,
+      "detail": "{\"bar\":\"7\",\"pass\":\"1\"}"
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "连练首声等待 ≤200ms（4x 降速）",
+      "pass": true,
+      "detail": "latency=20.0ms render=24.7ms wall=616ms"
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "连练三处实际起了三个源",
+      "pass": true,
+      "detail": "got 3"
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "源1 采样率 16000",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "源1 帧数 28000",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "源2 采样率 16000",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "源2 帧数 28000",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "源3 采样率 16000",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "源3 帧数 28000",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "三处实际样本与原始来样相差 ≤1（8p1→5p2 接合段含 lead-2）",
+      "pass": true,
+      "detail": "pos1=7p1: diffs=0 maxΔ=0 | pos2=8p1: diffs=0 maxΔ=0 | pos3=5p2: diffs=0 maxΔ=0"
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "接合 7p1→8p1 空隙/重叠 ≤1 样本",
+      "pass": true,
+      "detail": "gap=0"
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "接合 8p1→5p2 空隙/重叠 ≤1 样本",
+      "pass": true,
+      "detail": "gap=0"
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "谱面随发声切换且 ≤60ms（末项为第5小节第二遍）",
+      "pass": true,
+      "detail": "[{\"bar\":7,\"pass\":1,\"lateMs\":4.0000000000000036},{\"bar\":8,\"pass\":1,\"lateMs\":6.000000000000005},{\"bar\":5,\"pass\":2,\"lateMs\":0}]"
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "两遍预备拍来样不同",
+      "pass": true,
+      "detail": "diffSamples=1893"
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "连练解码样本峰值 ≤240 KiB",
+      "pass": true,
+      "detail": "226528 字节"
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "退回第二遍首项",
+      "pass": true,
+      "detail": "idx=4"
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "已停在锚定位置",
+      "pass": true,
+      "detail": "idx=4"
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "切换即停止上一指令声源",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "再试听只响起新选中位置（旧源未恢复）",
+      "pass": true,
+      "detail": "[{\"stopped\":true,\"when\":4.9639999999999995,\"stopAt\":5360.29999999702,\"startedAt\":5326.69999999553},{\"stopped\":false,\"when\":5.012,\"stopAt\":null,\"startedAt\":5374.69999999553}]"
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "旧声音不能在新位置出现",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "下一处在末项保持边界",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "上一处在首项保持边界",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "停在倒数第二处",
+      "pass": true,
+      "detail": "idx=10"
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "倒数第二处连练只响两处（到文件结尾停止）",
+      "pass": true,
+      "detail": "newSources=2"
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "听过后切换：出画立即跟随新位置",
+      "pass": true,
+      "detail": "{\"bar\":\"11\",\"pass\":\"1\"} -> {\"bar\":\"12\",\"pass\":\"1\"} expect {\"bar\":\"12\",\"pass\":\"1\"}"
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "听过后切换：新指令声源唯一",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "听过后回跳首声等待 ≤200ms",
+      "pass": true,
+      "detail": "latency=20.0ms"
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "听过后回跳出画与所选位置一致",
+      "pass": true,
+      "detail": "{\"bar\":\"10\",\"pass\":\"1\"}"
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "重按试听：旧声源停止、仅最新一声在响",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "改为连练：上一试听声源立即停止",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "全部命令首声等待 ≤200ms",
+      "pass": true,
+      "detail": "max=20.0ms samples=10"
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "最终解码峰值 ≤240 KiB",
+      "pass": true,
+      "detail": "peak=226528 click=2528 slot=112000"
+    },
+    {
+      "scenario": "file:A-5-12.html",
+      "name": "全程无页面错误",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "file:A-70-4.html",
+      "name": "文件大小 ≤ 272 KiB",
+      "pass": true,
+      "detail": "20915 字节 (20.4 KiB)"
+    },
+    {
+      "scenario": "file:A-70-4.html",
+      "name": "HTML 无外部资源引用",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "file:A-70-4.html",
+      "name": "空目录单文件可打开",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "scenario": "file:A-70-4.html",
+      "name": "冷开首谱 ≤350ms",
+      "pass": true,
+      "detail": "wall=248ms inPage=45.4ms"
+    },
+    {
+      "scenario": "file:A-70-4.html",
+      "name": "页面无 JS 错误",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "scenario": "file:A-70-4.html",
+      "name": "打开即第一处谱面",
+      "pass": true,
+      "detail": "{\"bar\":\"70\",\"pass\":\"1\",\"counter\":\"1 / 4\",\"notes\":\"真实音符（音高 0–11）：10，1，4，7\",\"prevDisabled\":true}"
+    },
+    {
+      "scenario": "file:A-70-4.html",
+      "name": "未播放时无解码样本（预备拍模板按需解码）",
+      "pass": true,
+      "detail": "0 字节"
+    },
+    {
+      "scenario": "file:A-70-4.html",
+      "name": "刚打开切换：无任何声源产生",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "scenario": "file:A-70-4.html",
+      "name": "刚打开切换：出画回到第一处",
+      "pass": true,
+      "detail": "{\"bar\":\"70\",\"pass\":\"1\",\"counter\":\"1 / 4\"}"
+    },
+    {
+      "scenario": "file:A-70-4.html",
+      "name": "锚定第二处",
+      "pass": true,
+      "detail": "idx=1"
+    },
+    {
+      "scenario": "file:A-70-4.html",
+      "name": "已停在锚定位置",
+      "pass": true,
+      "detail": "idx=1"
+    },
+    {
+      "scenario": "file:A-70-4.html",
+      "name": "切换即停止上一指令声源",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "scenario": "file:A-70-4.html",
+      "name": "再试听只响起新选中位置（旧源未恢复）",
+      "pass": true,
+      "detail": "[{\"stopped\":true,\"when\":0.052000000000000005,\"stopAt\":438.20000000298023,\"startedAt\":402.70000000298023},{\"stopped\":false,\"when\":0.116,\"stopAt\":null,\"startedAt\":457.8999999985099}]"
+    },
+    {
+      "scenario": "file:A-70-4.html",
+      "name": "旧声音不能在新位置出现",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "scenario": "file:A-70-4.html",
+      "name": "下一处在末项保持边界",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "scenario": "file:A-70-4.html",
+      "name": "上一处在首项保持边界",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "scenario": "file:A-70-4.html",
+      "name": "停在倒数第二处",
+      "pass": true,
+      "detail": "idx=2"
+    },
+    {
+      "scenario": "file:A-70-4.html",
+      "name": "倒数第二处连练只响两处（到文件结尾停止）",
+      "pass": true,
+      "detail": "newSources=2"
+    },
+    {
+      "scenario": "file:A-70-4.html",
+      "name": "听过后切换：出画立即跟随新位置",
+      "pass": true,
+      "detail": "{\"bar\":\"72\",\"pass\":\"1\"} -> {\"bar\":\"73\",\"pass\":\"1\"} expect {\"bar\":\"73\",\"pass\":\"1\"}"
+    },
+    {
+      "scenario": "file:A-70-4.html",
+      "name": "听过后切换：新指令声源唯一",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "scenario": "file:A-70-4.html",
+      "name": "听过后回跳首声等待 ≤200ms",
+      "pass": true,
+      "detail": "latency=20.0ms"
+    },
+    {
+      "scenario": "file:A-70-4.html",
+      "name": "听过后回跳出画与所选位置一致",
+      "pass": true,
+      "detail": "{\"bar\":\"71\",\"pass\":\"1\"}"
+    },
+    {
+      "scenario": "file:A-70-4.html",
+      "name": "重按试听：旧声源停止、仅最新一声在响",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "scenario": "file:A-70-4.html",
+      "name": "改为连练：上一试听声源立即停止",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "scenario": "file:A-70-4.html",
+      "name": "全部命令首声等待 ≤200ms",
+      "pass": true,
+      "detail": "max=20.0ms samples=9"
+    },
+    {
+      "scenario": "file:A-70-4.html",
+      "name": "最终解码峰值 ≤240 KiB",
+      "pass": true,
+      "detail": "peak=226528 click=2528 slot=112000"
+    },
+    {
+      "scenario": "file:A-70-4.html",
+      "name": "全程无页面错误",
+      "pass": true,
+      "detail": ""
+    }
+  ]
+}

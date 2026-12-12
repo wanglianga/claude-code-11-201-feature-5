@@ -178,34 +178,150 @@ npm run build && npm run verify
 
 ---
 
-## 4. 目录结构
+## 4. 离线练习页（无网络排练室场景）
+
+乐手出发前从谱台领取**单个 HTML 文件**，在断网机器上双击即可看谱、听预备拍与示范录音。
+入口为谱台右上角的「离线练习下载工作台 →」（构建产物 `offline.html`，
+开发态 `http://127.0.0.1:5173/offline.html`、预览态 `http://127.0.0.1:4173/offline.html`）。
+
+### 4.1 演奏顺序与选段规则
+
+固定使用当前 **A 谱** 的 100 个演奏位置：
+
+```
+第 1–8 小节（第一遍） → 第 5–8 小节（第二遍） → 第 9–96 小节
+```
+
+- 同一小节两遍共用同一份正文录音，仅预备拍按遍次区分（`lead-1.pcm` / `lead-2.pcm`），
+  乐手可凭预备拍差异判断自己处在哪一遍。
+- 下载从**所选纸谱小节的首次演奏位置**开始，取指定数量的位置（首次出现按上表先后判定，
+  如第 5 小节的首次位置是第一遍）。题目两个范围：
+  - 第 5 小节起 12 处 → `5p1,6p1,7p1,8p1,5p2,6p2,7p2,8p2,9p1,10p1,11p1,12p1`（长件）
+  - 第 70 小节起 4 处 → `70p1,71p1,72p1,73p1`（短件）
+- 选段若包含没有试听来样的小节，工作台会列出缺失小节并禁止制成（题目两个范围均有完整录音）。
+
+### 4.2 离线页能力
+
+文件打开自身即可用，**无任何外部资源引用**，单独移到空目录、断网 Chromium 中照常工作：
+
+- **上一处 / 下一处**：到选段首尾保持在边界（不越界）。
+- **试听当前一处**：先放当次预备拍（4,000 样本），再放正文示范（24,000 样本）。
+- **从当前处起连练三处**：连续排定 3 个位置，到文件结尾自动停止（末段可能只响 1–2 处）。
+- 屏上随实际播放显示小节、遍次、标注（连奏/轻收/保持/点奏）与真实音符（音高 0–11）。
+- 主动切换位置、重按试听或改为连练时，上一指令的声音立即停止，后到的旧声音不会在新位置出现。
+
+### 4.3 音频参数化与逐样本口径
+
+附件 12 个正文与 2 个预备拍 PCM（16,000 Hz、单声道、有符号 16 位小端）经逆向分析后
+**全部可由公式/模板逐样本重建**（`npm run offline:validate` 对 296,000 个原始样本核对，零差异）：
+
+- 正文按谱面音符数均分（每音 `24000/音符数` 样本，相位每音重置）：
+  `s = round(env(j,L) · A · (sin(2πfj/16000) + 0.13·sin(4πfj/16000)))`，
+  其中 `f = 440·2^((p−9)/12)`、`A = 7500 + 300·(小节号 mod 7)`；
+  包络为 16 样本零间隔 + 90 样本线性起音 + 保持 + 180 样本线性收音 + 90 样本零尾。
+- 预备拍为非谐波节拍音，保留 16 个 79 样本 int16 模板（两遍各 8 个），按固定布局摆放。
+- 每个演奏位置输出 28,000 样本，预备拍与正文、相邻位置之间在 16 kHz 时间标尺上
+  **零空隙、零重叠**，样本值与原始来样完全相等（容差 ±1 样本 / ±1 个 16 位单位，实测 0）。
+
+### 4.4 资源与时序预算（实测）
+
+| 指标 | 判据 | 实测（800×680、4× CPU 降速、断网 Chromium） |
+| --- | --- | --- |
+| 长件 `A-5-12.html` 真实下载大小 | ≤ 540 KiB | **21,056 字节（20.6 KiB）** |
+| 短件 `A-70-4.html` 真实下载大小 | ≤ 272 KiB | **20,915 字节（20.4 KiB）** |
+| 应用持有的解码音频样本峰值 | ≤ 240 KiB（245,760 B） | **226,528 B**（2 个 28,000 帧 Float32 槽 224,000 B + 预备拍模板 2,528 B） |
+| 冷开到首谱可见可操作 | ≤ 350 ms | **约 188–309 ms**（多次运行） |
+| 命令到首声（试听/连练，未被取消） | ≤ 200 ms 内开始发声 | **≤ 20 ms** |
+| 谱面相对发声切入的更新 | 不得提前；切入后 ≤ 60 ms | 不提前，实测 0–14 ms |
+| 预备拍/正文/相邻位置接合 | 空隙或重叠 ≤ 1 样本、幅值差 ≤ 1 | **0 样本、0 差值** |
+
+内存策略：播放器只保留「当前 + 下一位置」两个 AudioBuffer 槽位，连练第一处结束后
+立刻回收其槽位再渲染第三处，任何瞬间不存在第三个在留解码缓冲；预备拍模板按需解码，
+页面内置显式台账（`window.__offline.state().decodedPeak`）可随时核对高水位。
+HTML 内的 JSON 文本、base64 媒体属于浏览器内部不可由页面按样本访问的资源，按题意另计，
+不计入解码样本峰值。
+
+### 4.5 本地构建与验证命令
+
+```bash
+# 1) 逐样本校验音频模型对附件全部 PCM 的重建（296,000 样本零差异）
+npm run offline:validate
+
+# 2) 直接用 Node 构建两个单文件离线页（与浏览器下载产物逐字节一致）
+node scripts/offline/build-offline.mjs 5 12 downloads/A-5-12.html
+node scripts/offline/build-offline.mjs 70 4 downloads/A-70-4.html
+
+# 3) 全量 Playwright 验收（自动拉起 vite preview，亦可 APP_URL=... 覆盖）
+npm run build
+npm run offline:verify
+```
+
+`scripts/offline/verify-offline.mjs` 覆盖题面全部复现与核对项，共 76 项断言，
+通过时退出码 0 并写出 `verification/offline-report.json`（含冷开、各命令首声等待、
+跨遍次连练接合样本位置、谱面翻转延迟、解码峰值等结构化指标）：
+
+1. 800×680 Chromium 中经谱台工作台**实际触发浏览器下载**两个文件，并与 Node 构建产物逐字节比对；
+2. 两文件分别在**全新断网上下文**打开；先只复制单个 HTML 到空目录再打开，确认可移植；
+3. 打开即第一处谱面、冷开 ≤350 ms；刚打开状态下切换无任何声源且出画立即跟随；
+4. 从第 7 小节第一遍连练三处，逐样本核对 `7p1 → 8p1 → 5p2` 的实际声音
+   （第三处预备拍确为 lead-2）与谱面翻转，接合空隙/重叠为 0；
+5. 退回第二遍首项，试听后立即切前一处再试听，确认旧源已停、只响新位置；
+   另核重按试听、试听中转连练的取消语义；
+6. 短件走到末项/首项验证边界夹取；从倒数第二处连练确认只响两处；
+7. 完整听过一次相同片段后复查切换、回跳的声音与出画及首声等待；
+8. 全量复核首声 ≤200 ms、解码峰值 ≤240 KiB、文件大小与无页面错误。
+
+本应用为纯前端静态应用，**无后端、无登录、无测试账号**。
+
+---
+
+## 5. 目录结构
 
 ```
 .
 ├── Dockerfile              # 一键镜像（node 构建 + nginx 静态托管）
 ├── docker-compose.yml      # docker compose up --build → :8080
 ├── docker/nginx.conf       # 静态站点配置（相对 base / gzip / 缓存 / 回退）
-├── index.html
+├── index.html / offline.html    # 谱台入口 / 离线下载工作台入口（Vite 多页）
 ├── package.json / package-lock.json
 ├── tsconfig.json / vite.config.ts
-├── public/scores/A-frozen.json, B-frozen.json   # 题目谱源（原样复制）
+├── public/scores/
+│   ├── A-frozen.json, B-frozen.json            # 题目谱源（原样复制）
+│   └── offline/                                 # 试听目录 rehearsal.json + 12 正文/2 预备拍 PCM
 ├── src/
 │   ├── main.tsx            # 挂载 + 安装 window.__rehearsal
 │   ├── App.tsx             # 控制台、谱组、拍点、核对单、逐帧记录
 │   ├── engine.ts           # 排练时钟/线段时序/记录/调度链/阻塞注入钩子
 │   ├── style.css           # 谱面几何与全部 UI 样式
-│   └── vite-env.d.ts
-├── scripts/verify.mjs      # 76 项断言的 Playwright 全时序验收
+│   ├── vite-env.d.ts
+│   └── offline/            # 离线练习子系统
+│       ├── Workbench.tsx        # 谱台内下载工作台（React）
+│       ├── main.tsx / workbench.css
+│       ├── engine.mjs           # 选段规则、载荷组装、单文件 HTML 打包（浏览器/Node 共用）
+│       ├── engine.d.mts         # 上者的 TS 类型声明
+│       ├── audio-model.mjs      # PCM 逐样本参数化模型（正文公式 + 预备拍模板）
+│       └── player-runtime.js    # 内联进每个离线 HTML 的自包含播放器
+├── scripts/
+│   ├── verify.mjs                  # 76 项断言的谱台 Playwright 全时序验收
+│   └── offline/
+│       ├── validate-model.mjs     # 296,000 PCM 样本逐样本重建校验
+│       ├── build-offline.mjs      # Node 侧单文件离线页构建器
+│       ├── verify-offline.mjs     # 76 项断言的离线页全量 Playwright 验收
+│       └── smoke.mjs              # 离线页快速冒烟脚本
+├── downloads/              # 构建出的两个交付离线 HTML（A-5-12 / A-70-4）
 ├── dist/                   # 已构建发布版（npm run build 可重建）
-└── verification/           # report.json、report-canonical.json、日志、截图
+└── verification/           # report.json、offline-report.json、日志、截图
 ```
 
-## 5. 交班重建清单
+## 6. 交班重建清单
 
 1. 拿到本包后在根目录执行 `npm ci`（Node ≥ 20；本任务镜像为 Node 22.14）。
 2. `npm run build` 重建 `dist/`；可用 `npm run preview` 本地核验，或
    `docker compose up --build -d` 一键发布到 `http://localhost:8080`，
    也可把 `dist/` 原样上传任意静态站点（支持子路径）。
-3. 回归验收：`npm run verify`（需 Chromium；任务镜像已自带 Playwright 与浏览器缓存，
+3. 谱台回归验收：`npm run verify`（需 Chromium；任务镜像已自带 Playwright 与浏览器缓存，
    脚本会自动回退到全局安装）。查看 `verification/report.json` 中
    `failedChecks === 0` 即达标。
+4. 离线练习回归：`npm run offline:validate && npm run offline:verify`，
+   查看 `verification/offline-report.json` 中 `totals.failed === 0` 即达标；
+   交付文件在 `downloads/`，也可经 `offline.html` 工作台在浏览器内重新下载。

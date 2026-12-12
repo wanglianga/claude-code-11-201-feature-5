@@ -179,7 +179,16 @@ export default function App() {
 
   return (
     <main data-ready={ready} data-edition={state.edition}>
-      <h1>乐团排练谱台</h1>
+      <h1>
+        乐团排练谱台
+        <a
+          id="offline-entry"
+          href="./offline.html"
+          style={{ float: 'right', fontSize: 14, fontWeight: 400 }}
+        >
+          离线练习下载工作台 →
+        </a>
+      </h1>
 
       <nav aria-label="排练控制">
         <button
